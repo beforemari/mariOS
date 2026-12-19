@@ -1,0 +1,12 @@
+QUIZ ME, MARI! FOLDER
+
+magazine.json     the issues, their pages, clickable spots, quizzes and the quiz book
+ui/               newsstand, desk and quiz book pictures
+issues/<id>/      issue.webp (the issue on the rack) and pages/01.webp, 02.webp ...
+quizzes/<address>.json   a quiz's .json file, named after its address in magazine.json
+stickers/  outlines/     one picture each, named like the "file" of the sticker in magazine.json
+fonts/            the magazine fonts
+
+To swap a picture, upload a new file with the same name.
+To add an issue: add its folder under issues/ and a block to "issues" in magazine.json.
+To add a quiz: put its .json in quizzes/, add it to "quizzes", and give its page "quiz": "<address>".

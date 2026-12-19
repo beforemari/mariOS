@@ -1,0 +1,125 @@
+{
+  "issues": [
+    {
+      "id": "summer-2007",
+      "name": "Summer 2007",
+      "pages": [
+        {"name": "Cover"},
+        {"name": "Letter from Mari"},
+        {"name": "Contents"},
+        {"name": "Spy Bag", "reads": 1},
+        {"name": "Totally Spies! quiz", "quiz": "totally-spies"},
+        {"name": "Editorial"},
+        {"name": "Editorial"},
+        {"name": "Pocketville", "reads": 1},
+        {"name": "Puppy in My Pocket quiz", "quiz": "puppy-in-my-pocket"},
+        {"name": "Fashion"},
+        {"name": "Fashion"},
+        {"name": "Read My Lips"},
+        {"name": "Lip gloss quiz"},
+        {"name": "Favourites"},
+        {"name": "Favourites"},
+        {"name": "Back cover"}
+      ],
+      "spots": [
+        {"page": 1, "x": 2, "y": 63, "width": 96, "height": 19, "go": 5, "label": "Totally Spies!"},
+        {"page": 1, "x": 8, "y": 82, "width": 46, "height": 15, "go": 9, "label": "Puppy in My Pocket"},
+        {"page": 1, "x": 55, "y": 82, "width": 45, "height": 15, "go": 13, "label": "Signature lip gloss"},
+        {"page": 3, "x": 5, "y": 19.733, "width": 90, "height": 7.03, "go": 2},
+        {"page": 3, "x": 5, "y": 26.8, "width": 90, "height": 7.03, "go": 4},
+        {"page": 3, "x": 5, "y": 33.867, "width": 90, "height": 7.03, "go": 5},
+        {"page": 3, "x": 5, "y": 40.933, "width": 90, "height": 7.03, "go": 6},
+        {"page": 3, "x": 5, "y": 48.0, "width": 90, "height": 7.03, "go": 8},
+        {"page": 3, "x": 5, "y": 55.067, "width": 90, "height": 7.03, "go": 9},
+        {"page": 3, "x": 5, "y": 62.133, "width": 90, "height": 7.03, "go": 10},
+        {"page": 3, "x": 5, "y": 69.2, "width": 90, "height": 7.03, "go": 12},
+        {"page": 3, "x": 5, "y": 76.267, "width": 90, "height": 7.03, "go": 13},
+        {"page": 3, "x": 5, "y": 83.333, "width": 90, "height": 7.03, "go": 14},
+        {"page": 4, "x": 52, "y": 95, "width": 48, "height": 5, "play": 5, "label": "Take the Totally Spies! quiz"},
+        {"page": 8, "x": 52, "y": 95, "width": 48, "height": 5, "play": 9, "label": "Take the Puppy in My Pocket quiz"}
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "address": "totally-spies",
+      "briefing": {
+        "x": 1622,
+        "y": 75,
+        "width": 720,
+        "height": 515
+      },
+      "start": "Start quiz"
+    },
+    {
+      "address": "puppy-in-my-pocket",
+      "briefing": {
+        "x": 1610,
+        "y": 48,
+        "width": 741,
+        "height": 488
+      },
+      "start": "Find my match!"
+    }
+  ],
+  "book": [
+    {
+      "tab": "Issue 01",
+      "note": "Lip gloss quiz coming soon",
+      "sections": [
+        {
+          "title": "Totally Spies!",
+          "page": 5,
+          "x": 299,
+          "y": 127,
+          "columns": 3,
+          "size": 164,
+          "gap": 171,
+          "stickers": [
+            {"name": "Sam", "file": "Sam", "issue": "summer-2007", "quiz": "totally-spies", "result": "R1"},
+            {"name": "Alex", "file": "Alex", "issue": "summer-2007", "quiz": "totally-spies", "result": "R2"},
+            {"name": "Clover", "file": "Clover", "issue": "summer-2007", "quiz": "totally-spies", "result": "R3"}
+          ]
+        },
+        {
+          "title": "Puppy in My Pocket",
+          "page": 9,
+          "x": 299,
+          "y": 343,
+          "columns": 2,
+          "size": 174,
+          "gap": 202,
+          "stickers": [
+            {"name": "Ava", "file": "Ava", "issue": "summer-2007", "quiz": "puppy-in-my-pocket", "result": "R1"},
+            {"name": "Magic", "file": "Magic", "issue": "summer-2007", "quiz": "puppy-in-my-pocket", "result": "R2"},
+            {"name": "William", "file": "William", "issue": "summer-2007", "quiz": "puppy-in-my-pocket", "result": "R3"},
+            {"name": "Eva", "file": "Eva", "issue": "summer-2007", "quiz": "puppy-in-my-pocket", "result": "R4"}
+          ]
+        },
+        {
+          "title": "Signature lip gloss",
+          "page": 13,
+          "x": 897,
+          "y": 87,
+          "columns": 2,
+          "size": 197,
+          "gap": 232,
+          "stickers": [
+            {"name": "Bouncy Bubblegum", "file": "Bubblegum", "issue": "summer-2007"},
+            {"name": "Glowy Gummy", "file": "Gummy", "issue": "summer-2007"},
+            {"name": "Lovely Litchi", "file": "Litchi", "issue": "summer-2007"},
+            {"name": "Poppin’ Pomegranate", "file": "Pomegranate", "issue": "summer-2007"},
+            {"name": "Proud Papaya", "file": "Papaya", "issue": "summer-2007"},
+            {"name": "Witty Watermelon", "file": "Watermelon", "issue": "summer-2007"}
+          ]
+        }
+      ]
+    },
+    {
+      "tab": "Coming soon"
+    },
+    {
+      "tab": "Coming soon"
+    }
+  ]
+}
