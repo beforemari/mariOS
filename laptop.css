@@ -447,6 +447,8 @@
 .mos-iew .qmm-hit { position: absolute; z-index: 2; }
 .mos-iew .qmm-hitz { cursor: zoom-in; }
 .mos-iew .qmm-focus .qmm-hitz { cursor: zoom-out; }
+.mos-iew .qmm-reading .qmm-hold { bottom: 0; place-items: start center; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: #e58fb0 transparent; }
+.mos-iew .qmm-reading .qmm-book { margin: 4px 0 20px; }
 /* page turns */
 .mos-iew .qmm-leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-style: preserve-3d; transform-origin: left center; pointer-events: none; will-change: transform; }
 .mos-iew .qmm-lback { left: 0; transform-origin: right center; }

@@ -1592,9 +1592,9 @@ function qmReader(page, I, startPage) {
     return h;
   }
   function size() {
-    W = Math.max(1, hold.clientWidth); H = Math.max(1, hold.clientHeight);
+    W = Math.max(1, hold.offsetWidth); H = Math.max(1, hold.clientHeight);
     single = W / H < 1.05 || W < 520;
-    pw = Math.max(40, single || focus ? Math.min(W * 0.82, (H - 6) * 0.8) : Math.min(W * 0.42, (H - 6) * 0.8));
+    pw = Math.max(40, focus ? Math.min(W * 0.86, 1000) : single ? Math.min(W * 0.82, (H - 6) * 0.8) : Math.min(W * 0.42, (H - 6) * 0.8));
     qmUnit(root);
     root.style.setProperty('--qmm-pw', pw + 'px');
     root.classList.toggle('qmm-single', single);
@@ -1615,7 +1615,7 @@ function qmReader(page, I, startPage) {
   }
   // draw the open magazine as it rests
   function render() {
-    var h;
+    var h; root.classList.toggle('qmm-reading', !!focus); if (!focus) { hold.scrollTop = 0; }
     if (focus) { h = '<div class="qmm-pg qmm-solo">' + face(spage, true) + '<\/div>'; book.className = 'qmm-book qmm-focus'; book.style.width = pw + 'px'; book.style.transform = ''; }
     else if (single) { h = '<div class="qmm-pg qmm-solo">' + face(spage, true) + '<\/div>'; book.className = 'qmm-book qmm-one' + (spage === 1 ? ' qmm-front' : spage === I.last ? ' qmm-backc' : ''); book.style.width = pw + 'px'; book.style.transform = ''; }
     else {
@@ -1687,9 +1687,15 @@ function qmReader(page, I, startPage) {
     n = clamp(n, 1, I.last); if (focus) { focus = 0; size(); }
     turnTo(viewOf(n), n, jump, cb);
   }
+  // reading view: one page at the width of the window, scrolled to where it was clicked (0 to 1)
+  function read(n, at) { focus = spage = n; size(); render(); hold.scrollTop = at * pw * 1.25 - H / 2; }
   function step(d) {
     if (turning || mode !== 'read') { return; }
-    if (focus) { var nx = clamp(spage + d, 1, I.last); focus = 0; size(); goPage(nx); return; }
+    if (focus) {
+      var nx = clamp(spage + d, 1, I.last);
+      if (viewOf(nx) === view && P(nx).reads) { read(nx, 0); } else { focus = 0; size(); goPage(nx); }
+      return;
+    }
     if (single) { goPage(spage + d); } else { var v = clamp(view + d, 0, I.views - 1); goPage(v === 0 ? 1 : leftOf(v) || 1); }
   }
 
@@ -1835,10 +1841,11 @@ function qmReader(page, I, startPage) {
       var pn = +act.slice(5);
       if ((single ? spage === pn : viewOf(pn) === view) || focus) { enterPlay(pn); } else { goPage(pn, true, function () { enterPlay(pn); }); }
     }
-    else if (act.indexOf('zoom:') === 0) { if (!turning) { focus = focus ? 0 : +act.slice(5); if (focus) { spage = focus; } size(); render(); } }
+    else if (act.indexOf('zoom:') === 0) { if (!turning) { if (focus) { focus = 0; size(); render(); } else { var zr = t.getBoundingClientRect(); read(+act.slice(5), kb ? 0 : (e.clientY - zr.top) / zr.height); } } }
   });
   root.addEventListener('keydown', function (e) {
     if (e.target.tagName === 'INPUT') { return; }
+    if (focus && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); e.stopPropagation(); hold.scrollTop += e.key === 'ArrowUp' ? -60 : 60; return; }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (mode === 'read') { e.preventDefault(); e.stopPropagation(); step(e.key === 'ArrowLeft' ? -1 : 1); } }
     else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (mode === 'play') { leavePlay(); } else if (focus) { focus = 0; size(); render(); } else { ieGo('mari://quizzes'); } }
   });
@@ -1850,7 +1857,7 @@ function qmReader(page, I, startPage) {
     render();
   }) : null;
   if (ro) { ro.observe(hold); }
-  hold.addEventListener('scroll', function () { hold.scrollTop = 0; hold.scrollLeft = 0; });
+  hold.addEventListener('scroll', function () { if (focus) { return; } hold.scrollTop = 0; hold.scrollLeft = 0; });
 
   // open where the visitor asked, or where they were before the quiz book
   size(); spage = startPage; view = viewOf(startPage);
