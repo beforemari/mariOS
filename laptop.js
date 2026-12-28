@@ -1855,7 +1855,7 @@ function qmReader(page, I, startPage) {
   // open where the visitor asked, or where they were before the quiz book
   size(); spage = startPage; view = viewOf(startPage);
   var resume = QMS.issue === I.id ? QMS.play : null, jumpIn = QMS.jump; QMS.play = null; QMS.jump = false; QMS.from = null;
-  if (resume && P(resume.n) && P(resume.n).quiz) { spage = resume.n; view = viewOf(resume.n); render(); enterPlay(resume.n, resume.at || ''); }
+  if (resume && P(resume.n) && P(resume.n).quiz && viewOf(resume.n) === viewOf(startPage)) { spage = resume.n; view = viewOf(resume.n); render(); enterPlay(resume.n, resume.at || ''); }
   else if (jumpIn && startPage > 1) { spage = 1; view = 0; render(); later(function () { goPage(startPage, true); }, 250); }
   else { render(); }
   QMS.issue = I.id;

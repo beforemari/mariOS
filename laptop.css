@@ -414,6 +414,7 @@
 .mos-iew .qmm-playing .qmm-top b { max-width: 35%; }
 .mos-iew .qmm-foot { position: absolute; z-index: 7; left: 0; right: 0; bottom: 1.7%; display: flex; justify-content: center; gap: 12px; pointer-events: none; }
 .mos-iew .qmm-foot:empty { display: none; }
+.mos-iew .qmm-foot:has([data-act="begin"]) { bottom: -3px; height: 53px; align-items: center; background: #fff7ec; box-shadow: 0 -2px 5px #9a44631a; }
 .mos-iew .qmm .qmm-foot button { pointer-events: auto; min-height: 30px; padding: .28em 1.1em; border: 2px solid #fff; border-radius: 30px; background: #fffbed; color: #702246; box-shadow: 0 2px 5px #6a0e3733; font-size: max(12px, calc(var(--qmm-u) * 2.1)); animation: qmm-up .3s ease-out; }
 .mos-iew .qmm .qmm-foot button:hover { color: #be1260; }
 @keyframes qmm-up { from { opacity: 0; transform: translateY(6px); } }

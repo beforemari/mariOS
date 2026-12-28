@@ -15,8 +15,8 @@
         {"name": "Puppy in My Pocket quiz", "quiz": "puppy-in-my-pocket"},
         {"name": "Fashion"},
         {"name": "Fashion"},
-        {"name": "Read My Lips"},
-        {"name": "Lip gloss quiz"},
+        {"name": "Read My Lips", "reads": 1},
+        {"name": "Lip gloss quiz", "quiz": "lip-gloss"},
         {"name": "Favourites"},
         {"name": "Favourites"},
         {"name": "Back cover"}
@@ -36,7 +36,8 @@
         {"page": 3, "x": 5, "y": 76.267, "width": 90, "height": 7.03, "go": 13},
         {"page": 3, "x": 5, "y": 83.333, "width": 90, "height": 7.03, "go": 14},
         {"page": 4, "x": 52, "y": 95, "width": 48, "height": 5, "play": 5, "label": "Take the Totally Spies! quiz"},
-        {"page": 8, "x": 52, "y": 95, "width": 48, "height": 5, "play": 9, "label": "Take the Puppy in My Pocket quiz"}
+        {"page": 8, "x": 52, "y": 95, "width": 48, "height": 5, "play": 9, "label": "Take the Puppy in My Pocket quiz"},
+        {"page": 12, "x": 52, "y": 95, "width": 48, "height": 5, "play": 13, "label": "Take the lip gloss quiz"}
       ]
     }
   ],
@@ -60,12 +61,21 @@
         "height": 488
       },
       "start": "Find my match!"
+    },
+    {
+      "address": "lip-gloss",
+      "briefing": {
+        "x": 1512,
+        "y": 30,
+        "width": 840,
+        "height": 233
+      },
+      "start": "Find my flavour!"
     }
   ],
   "book": [
     {
       "tab": "Issue 01",
-      "note": "Lip gloss quiz coming soon",
       "sections": [
         {
           "title": "Totally Spies!",
@@ -105,12 +115,12 @@
           "size": 197,
           "gap": 232,
           "stickers": [
-            {"name": "Bouncy Bubblegum", "file": "Bubblegum", "issue": "summer-2007"},
-            {"name": "Glowy Gummy", "file": "Gummy", "issue": "summer-2007"},
-            {"name": "Lovely Litchi", "file": "Litchi", "issue": "summer-2007"},
-            {"name": "Poppin’ Pomegranate", "file": "Pomegranate", "issue": "summer-2007"},
-            {"name": "Proud Papaya", "file": "Papaya", "issue": "summer-2007"},
-            {"name": "Witty Watermelon", "file": "Watermelon", "issue": "summer-2007"}
+            {"name": "Bouncy Bubblegum", "file": "Bubblegum", "issue": "summer-2007", "quiz": "lip-gloss", "result": "R1"},
+            {"name": "Glowy Gummy", "file": "Gummy", "issue": "summer-2007", "quiz": "lip-gloss", "result": "R2"},
+            {"name": "Lovely Litchi", "file": "Litchi", "issue": "summer-2007", "quiz": "lip-gloss", "result": "R3"},
+            {"name": "Poppin’ Pomegranate", "file": "Pomegranate", "issue": "summer-2007", "quiz": "lip-gloss", "result": "R4"},
+            {"name": "Proud Papaya", "file": "Papaya", "issue": "summer-2007", "quiz": "lip-gloss", "result": "R5"},
+            {"name": "Witty Watermelon", "file": "Watermelon", "issue": "summer-2007", "quiz": "lip-gloss", "result": "R6"}
           ]
         }
       ]
