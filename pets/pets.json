@@ -1,0 +1,1289 @@
+{
+  "version": 3,
+  "frameWidth": 44,
+  "frameHeight": 34,
+  "columns": 6,
+  "groundPixelY": 31,
+  "rows": {
+    "left": 0,
+    "front": 1,
+    "right": 2,
+    "back": 3,
+    "actionLeft": 4,
+    "actionRight": 5,
+    "sleep": 6,
+    "rest": 7,
+    "moveLeft": 8,
+    "moveRight": 9,
+    "happy": 10,
+    "curious": 11,
+    "sleepy": 12,
+    "surprised": 13,
+    "sad": 14,
+    "love": 15
+  },
+  "walkingCycles": true,
+  "pets": [
+    {
+      "id": "golden-retriever",
+      "label": "Golden retriever",
+      "species": "dog",
+      "tier": "regular",
+      "sheet": "sprites/golden-retriever.png",
+      "rows": 16,
+      "action": "sit and wag",
+      "actionColumns": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "frameMs": 150,
+      "source": "source/maps/dog/dogs.cjs",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Walk",
+        "frameMs": 110,
+        "offsetX": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "stride": 12,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "german-shepherd",
+      "label": "German shepherd",
+      "species": "dog",
+      "tier": "regular",
+      "sheet": "sprites/german-shepherd.png",
+      "rows": 16,
+      "action": "sit and wag",
+      "actionColumns": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "frameMs": 150,
+      "source": "source/maps/dog/dogs.cjs",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Walk",
+        "frameMs": 110,
+        "offsetX": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "stride": 12,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "siberian-husky",
+      "label": "Siberian husky",
+      "species": "dog",
+      "tier": "regular",
+      "sheet": "sprites/siberian-husky.png",
+      "rows": 16,
+      "action": "sit and wag",
+      "actionColumns": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "frameMs": 150,
+      "source": "source/maps/dog/dogs.cjs",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Walk",
+        "frameMs": 110,
+        "offsetX": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "stride": 12,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "calico",
+      "label": "Calico",
+      "species": "cat",
+      "tier": "regular",
+      "sheet": "sprites/calico.png",
+      "rows": 16,
+      "action": "groom",
+      "actionColumns": [
+        0,
+        3,
+        0,
+        3,
+        0,
+        1,
+        4,
+        1,
+        2,
+        5,
+        2,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Cats-Gloss.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Prowl",
+        "frameMs": 115,
+        "offsetX": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "stride": 12,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "ragdoll",
+      "label": "Ragdoll",
+      "species": "cat",
+      "tier": "regular",
+      "sheet": "sprites/ragdoll.png",
+      "rows": 16,
+      "action": "groom",
+      "actionColumns": [
+        0,
+        3,
+        0,
+        3,
+        0,
+        1,
+        4,
+        1,
+        2,
+        5,
+        2,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Cats-Gloss.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Prowl",
+        "frameMs": 115,
+        "offsetX": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "stride": 12,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "ginger-tabby",
+      "label": "Ginger tabby",
+      "species": "cat",
+      "tier": "regular",
+      "sheet": "sprites/ginger-tabby.png",
+      "rows": 16,
+      "action": "groom",
+      "actionColumns": [
+        0,
+        3,
+        0,
+        3,
+        0,
+        1,
+        4,
+        1,
+        2,
+        5,
+        2,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Cats-Gloss.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Prowl",
+        "frameMs": 115,
+        "offsetX": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "stride": 12,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "white-bunny",
+      "label": "White bunny",
+      "species": "bunny",
+      "tier": "regular",
+      "sheet": "sprites/white-bunny.png",
+      "rows": 16,
+      "action": "nibble carrot",
+      "actionColumns": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Bunnies-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Hop",
+        "frameMs": 100,
+        "offsetX": [
+          0,
+          0,
+          3,
+          9,
+          15,
+          18
+        ],
+        "stride": 18,
+        "lift": [
+          0,
+          0,
+          2,
+          4,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "brown-lop",
+      "label": "Brown lop",
+      "species": "bunny",
+      "tier": "regular",
+      "sheet": "sprites/brown-lop.png",
+      "rows": 16,
+      "action": "nibble carrot",
+      "actionColumns": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Bunnies-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Hop",
+        "frameMs": 100,
+        "offsetX": [
+          0,
+          0,
+          3,
+          9,
+          15,
+          18
+        ],
+        "stride": 18,
+        "lift": [
+          0,
+          0,
+          2,
+          4,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "spotted-bunny",
+      "label": "Spotted bunny",
+      "species": "bunny",
+      "tier": "regular",
+      "sheet": "sprites/spotted-bunny.png",
+      "rows": 16,
+      "action": "nibble carrot",
+      "actionColumns": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Bunnies-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Hop",
+        "frameMs": 100,
+        "offsetX": [
+          0,
+          0,
+          3,
+          9,
+          15,
+          18
+        ],
+        "stride": 18,
+        "lift": [
+          0,
+          0,
+          2,
+          4,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "honey-band",
+      "label": "Honey band",
+      "species": "hamster",
+      "tier": "regular",
+      "sheet": "sprites/honey-band.png",
+      "rows": 16,
+      "action": "nibble berry",
+      "actionColumns": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-LittleOnes-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Scurry",
+        "frameMs": 73,
+        "offsetX": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "stride": 6,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "silver-stripe",
+      "label": "Silver stripe",
+      "species": "hamster",
+      "tier": "regular",
+      "sheet": "sprites/silver-stripe.png",
+      "rows": 16,
+      "action": "nibble berry",
+      "actionColumns": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-LittleOnes-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Scurry",
+        "frameMs": 73,
+        "offsetX": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "stride": 6,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cocoa-patch",
+      "label": "Cocoa patch",
+      "species": "hamster",
+      "tier": "regular",
+      "sheet": "sprites/cocoa-patch.png",
+      "rows": 16,
+      "action": "nibble berry",
+      "actionColumns": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-LittleOnes-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Scurry",
+        "frameMs": 73,
+        "offsetX": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "stride": 6,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "buttercup",
+      "label": "Buttercup",
+      "species": "duckling",
+      "tier": "regular",
+      "sheet": "sprites/buttercup.png",
+      "rows": 16,
+      "action": "flap",
+      "actionColumns": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-LittleOnes-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Waddle",
+        "frameMs": 135,
+        "offsetX": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "stride": 6,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "mallard",
+      "label": "Mallard",
+      "species": "duckling",
+      "tier": "regular",
+      "sheet": "sprites/mallard.png",
+      "rows": 16,
+      "action": "flap",
+      "actionColumns": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-LittleOnes-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Waddle",
+        "frameMs": 135,
+        "offsetX": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "stride": 6,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "pied-duckling",
+      "label": "Pied duckling",
+      "species": "duckling",
+      "tier": "regular",
+      "sheet": "sprites/pied-duckling.png",
+      "rows": 16,
+      "action": "flap",
+      "actionColumns": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-LittleOnes-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Waddle",
+        "frameMs": 135,
+        "offsetX": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "stride": 6,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "spotted-fawn",
+      "label": "Spotted fawn",
+      "species": "fawn",
+      "tier": "regular",
+      "sheet": "sprites/spotted-fawn.png",
+      "rows": 16,
+      "action": "nibble flower",
+      "actionColumns": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Meadow-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Step",
+        "frameMs": 110,
+        "offsetX": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "stride": 12,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "white-fawn",
+      "label": "White fawn",
+      "species": "fawn",
+      "tier": "regular",
+      "sheet": "sprites/white-fawn.png",
+      "rows": 16,
+      "action": "nibble flower",
+      "actionColumns": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Meadow-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Step",
+        "frameMs": 110,
+        "offsetX": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "stride": 12,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "red-fox",
+      "label": "Red fox",
+      "species": "fox",
+      "tier": "regular",
+      "sheet": "sprites/red-fox.png",
+      "rows": 16,
+      "action": "sit and wag",
+      "actionColumns": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Meadow-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Trot",
+        "frameMs": 88,
+        "offsetX": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "stride": 12,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "arctic-fox",
+      "label": "Arctic fox",
+      "species": "fox",
+      "tier": "regular",
+      "sheet": "sprites/arctic-fox.png",
+      "rows": 16,
+      "action": "sit and wag",
+      "actionColumns": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Meadow-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Trot",
+        "frameMs": 88,
+        "offsetX": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "stride": 12,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "silver-fox",
+      "label": "Silver fox",
+      "species": "fox",
+      "tier": "regular",
+      "sheet": "sprites/silver-fox.png",
+      "rows": 16,
+      "action": "sit and wag",
+      "actionColumns": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Meadow-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Trot",
+        "frameMs": 88,
+        "offsetX": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "stride": 12,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cream-lamb",
+      "label": "Cream lamb",
+      "species": "lamb",
+      "tier": "regular",
+      "sheet": "sprites/cream-lamb.png",
+      "rows": 16,
+      "action": "jump",
+      "actionColumns": [
+        2,
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        0,
+        1,
+        0,
+        2
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Meadow-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Prance",
+        "frameMs": 105,
+        "offsetX": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "stride": 6,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "blackface-lamb",
+      "label": "Blackface lamb",
+      "species": "lamb",
+      "tier": "regular",
+      "sheet": "sprites/blackface-lamb.png",
+      "rows": 16,
+      "action": "jump",
+      "actionColumns": [
+        2,
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        0,
+        1,
+        0,
+        2
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Meadow-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Prance",
+        "frameMs": 105,
+        "offsetX": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "stride": 6,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "lotus-bunny",
+      "label": "Lotus bunny",
+      "species": "bunny",
+      "tier": "special",
+      "sheet": "sprites/lotus-bunny.png",
+      "rows": 16,
+      "action": "open lotus",
+      "actionColumns": [
+        2,
+        2,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Specials-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Hop",
+        "frameMs": 100,
+        "offsetX": [
+          0,
+          0,
+          3,
+          9,
+          15,
+          18
+        ],
+        "stride": 18,
+        "lift": [
+          0,
+          0,
+          2,
+          4,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "strawberry-fawn",
+      "label": "Strawberry fawn",
+      "species": "fawn",
+      "tier": "special",
+      "sheet": "sprites/strawberry-fawn.png",
+      "rows": 16,
+      "action": "nibble strawberry",
+      "actionColumns": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Specials-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Step",
+        "frameMs": 110,
+        "offsetX": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "stride": 12,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "celestial-fox",
+      "label": "Celestial fox",
+      "species": "fox",
+      "tier": "special",
+      "sheet": "sprites/celestial-fox.png",
+      "rows": 16,
+      "action": "sit and wag",
+      "actionColumns": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Specials-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Trot",
+        "frameMs": 88,
+        "offsetX": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "stride": 12,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "fairy-kitten",
+      "label": "Fairy kitten",
+      "species": "cat",
+      "tier": "special",
+      "sheet": "sprites/fairy-kitten.png",
+      "rows": 16,
+      "action": "groom and flutter",
+      "actionColumns": [
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2
+      ],
+      "frameMs": 130,
+      "source": "DesktopPets-Specials-02.zip",
+      "sleepRow": 6,
+      "restRow": 7,
+      "motion": {
+        "label": "Prowl",
+        "frameMs": 115,
+        "offsetX": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "stride": 12,
+        "lift": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "sheetWidth": 264,
+  "sheetHeight": 544,
+  "reactions": {
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "frameMs": 160
+  }
+}

@@ -291,7 +291,7 @@ function openLaptop() {
   state = 'busy';
   preload().then(function (im) {
     if (!root) { build(im); }
-    document.body.appendChild(root);
+    document.body.appendChild(root); petMove(desk);
     htmlOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
     root.classList.remove('mos-gone'); ctl.classList.remove('mos-on');
     side.classList.add('mos-away'); clearInterval(twTimer);
@@ -300,7 +300,7 @@ function openLaptop() {
     if (!booted) { OS.classList.add('mos-dark'); }
     var shut = G.shut, cm = lerpCam(c1, c3, 0.4);
     var finish = function () {
-      state = 'open'; ang = 0; render(); ctl.classList.add('mos-on'); root.setAttribute('aria-hidden', 'false');
+      state = 'open'; ang = 0; render(); petFit(); ctl.classList.add('mos-on'); root.setAttribute('aria-hidden', 'false');
       if (!booted) { boot(); }
       if (vp().w < 760 || vp().h < 480) { setScreenMode(true); }
     };
@@ -320,7 +320,7 @@ function closeLaptop(after) {
     var c3 = camOpen(), c1 = camCentreClosed(), shut = G.shut;
     var done = function () {
       root.classList.add('mos-gone'); side.classList.remove('mos-away');
-      setTimeout(function () { root.remove(); state = 'closed'; document.documentElement.style.overflow = htmlOverflow; if (after) { after(); } }, 160);
+      setTimeout(function () { root.remove(); state = 'closed'; document.documentElement.style.overflow = htmlOverflow; petMove(document.body); if (after) { after(); } }, 160);
     };
     if (RM) { play([[0, 200, function (t) { ov.style.opacity = 1 - t; }]], function () { ang = 180; done(); }); return; }
     cam = c3; ang = 0;
@@ -337,6 +337,7 @@ function setScreenMode(on, done) {
   screenMode = on; closeMenus();
   $('.mos-cb-scr', ctl).innerHTML = scrIcon(); $('.mos-cb-scr', ctl).title = on ? 'back to the laptop' : 'bigger screen view';
   root.classList.toggle('mos-scr', on);
+  var fin = function () { petFit(); if (done) { done(); } };
   var o = camOpen(), t = camScreen(), W0 = G.W0 + 2, H0 = G.H0 + 2;
   var mid = osCam(12 + (t.W - W0) * t.sc / 2, 40 + (t.H - H0) * t.sc / 2, t.sc, W0, H0);
   var zoom = function (k) { cam = lerpCam(o, mid, k); partsOp = 1 - k; setOSSize(W0, H0); };
@@ -344,8 +345,8 @@ function setScreenMode(on, done) {
     var sc = t.sc, x = 12 + (t.W - W0) * sc / 2 * (1 - k), y = 40 + (t.H - H0) * sc / 2 * (1 - k);
     var c = osCam(x, y, sc, W0 + (t.W - W0) * k, H0 + (t.H - H0) * k); cam = c; partsOp = 0; setOSSize(c.W, c.H);
   };
-  if (on) { play([[0, RM ? 1 : 380, function (k) { zoom(ease.io(k)); }], [RM ? 1 : 380, RM ? 1 : 240, function (k) { grow(ease.io(k)); }]], done); }
-  else { play([[0, RM ? 1 : 240, function (k) { grow(1 - ease.io(k)); }], [RM ? 1 : 240, RM ? 1 : 380, function (k) { zoom(1 - ease.io(k)); }]], done); }
+  if (on) { play([[0, RM ? 1 : 380, function (k) { zoom(ease.io(k)); }], [RM ? 1 : 380, RM ? 1 : 240, function (k) { grow(ease.io(k)); }]], fin); }
+  else { play([[0, RM ? 1 : 240, function (k) { grow(1 - ease.io(k)); }], [RM ? 1 : 240, RM ? 1 : 380, function (k) { zoom(1 - ease.io(k)); }]], fin); }
 }
 var resizeT = null;
 addEventListener('resize', function () {
@@ -367,6 +368,7 @@ function buildOS() {
     '<div class="mos-layer"><\/div><div class="mos-boot"><\/div><\/div>');
   desk = $('.mos-desk', o); wall = $('.mos-wall', o); iconsBox = $('.mos-icons', o); winsBox = $('.mos-wins', o);
   tbBtns = $('.mos-tbbtns', o); startBtn = $('.mos-startbtn', o); clockEl = $('.mos-clock', o);
+  new MutationObserver(function (m) { if (PET && !RM && petMode !== 'nap' && petMode !== 'walk' && m.some(function (x) { return x.addedNodes.length; })) { petFeel('surprised'); } }).observe(winsBox, { childList: true });
   layer = $('.mos-layer', o); bootEl = $('.mos-boot', o);
   setWall();
   var arr = function (rows, role) { return custom(role) || mapDraw(rows, 16, { k: '#8e2553' }).toDataURL(); };
@@ -737,6 +739,216 @@ function askReset() {
     ST = loadST(); userWall = null; setWall(); buildIcons();
   });
 }
+
+// desktop pets: the adopted one lives on the blog, and on the desktop while the laptop is open
+var PETS = CFG.pets || null, PETKEY = 'mariOS.v1.pet', PET = null, petList = null;
+var pet, petImg, petPx = 2, petX = null, petMax = 0, petHover = false, petMode = 'idle', petRow = 1, petStep = 0, petFor = 10, petAwake = 0, petBlink = 20, petNext = null, petWalk = null, petT = null, petSeen = new WeakMap();
+var PETROW = { left: 0, front: 1, right: 2, playLeft: 4, playRight: 5, nap: 6, rest: 7, moveLeft: 8, moveRight: 9, happy: 10, curious: 11, sleepy: 12, surprised: 13, love: 15 };
+var PETIDLE = [0, 0, 1, 0, 2, 0, 0, 0, 0, 0];
+// what she reacts to, and how
+var PETLIKES = [['.mm-button', 'love'], ['.rc-gadget', 'love'], ['.pn-mini', 'happy'], ['.fp-closed', 'happy'], ['.sc-launch', 'surprised'], ['.mos-side', 'surprised'], ['.kd-root', 'curious'], ['.col-side .widget', 'curious'], ['.entry__title', 'curious']];
+function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function petData() {
+  if (petList) { return Promise.resolve(petList); }
+  var dir = BASE + (clean(PETS.folder) || 'pets/');
+  return (PETS.list ? Promise.resolve({ pets: PETS.list }) : fetch(dir + 'pets.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })).then(function (d) {
+    petList = d.pets.map(function (p) { if (!/^data:/.test(p.sheet)) { p.sheet = dir + p.sheet; } return p; });
+    return petList;
+  });
+}
+function petDraw(col, x, lift) {
+  petImg.style.left = -44 * col * petPx + 'px'; petImg.style.top = -34 * petRow * petPx + 'px';
+  pet.style.left = (x === undefined ? petX : x) + 'px'; pet.style.transform = lift ? 'translateY(' + -lift * petPx + 'px)' : '';
+}
+function petSet(mode, row, steps) { petMode = mode; petRow = PETROW[row]; petStep = 0; petFor = steps; petDraw(0); }
+function petFeel(mood, next) { petNext = next || null; petSet('feel', mood, 6); }
+function petIdle() { petSet('idle', 'front', rnd(6, 20)); }
+function petGo(x) {
+  var len = PET.motion.stride * petPx, dir = x > petX ? 1 : -1, laps = Math.min(10, Math.round(Math.abs(x - petX) / len), Math.floor((dir > 0 ? petMax - petX : petX - 4) / len));
+  if (laps < 1) { petIdle(); return; }
+  petWalk = { dir: dir, laps: laps, from: petX }; petSet('walk', dir > 0 ? 'moveRight' : 'moveLeft', 0);
+}
+// things beside her: x is where she would stand
+function petThings() {
+  var inOS = desk && desk.contains(pet), box = inOS ? desk.getBoundingClientRect() : { left: 0, bottom: innerHeight }, e = inOS ? box.width / desk.clientWidth : 1, w = 44 * petPx, out = [];
+  (inOS ? [['.mos-ic', 'curious']] : PETLIKES).forEach(function (k) {
+    $$(k[0], inOS ? iconsBox : document).forEach(function (n) {
+      if (out.some(function (o) { return n.contains(o.el); })) { return; }
+      var r = n.getBoundingClientRect();
+      if (!r.width || r.top > box.bottom - 10 || r.bottom < box.bottom - 150 * e) { return; }
+      var l = (r.left - box.left) / e, wd = r.width / e;
+      out.push({ el: n, mood: k[1], x: clamp(l + wd / 2 - w / 2, 4, petMax), near: petX + w > l - 12 && petX < l + wd + 12, fresh: !(petSeen.get(n) > Date.now()) });
+    });
+  });
+  return out;
+}
+function petNotice() {
+  var t = petThings().filter(function (o) { return o.near && o.fresh; })[0];
+  if (!t) { return false; }
+  petSeen.set(t.el, Date.now() + 30000); petFeel(t.mood); return true;
+}
+function petDecide() {
+  if (petAwake > 1500) { petAwake = 0; petFeel('sleepy', function () { petSet('nap', 'nap', 180); }); return; }
+  if (petNotice()) { return; }
+  var n = Math.random(), t;
+  if (n < 0.62 && !petHover) {
+    t = petThings().filter(function (o) { return o.fresh && !o.near; });
+    if (t.length && Math.random() < 0.6) { petGo(t[rnd(0, t.length - 1)].x); return; }
+    var far = PET.motion.stride * petPx * rnd(3, 10), right = petX - far < 4 || (petX + far <= petMax && Math.random() < 0.5);
+    petGo(petX + (right ? far : -far));
+  }
+  else if (n < 0.74) { petSet('play', Math.random() < 0.5 ? 'playLeft' : 'playRight', PET.actionColumns.length); }
+  else if (n < 0.92) { petFeel(['happy', 'curious', 'happy', 'surprised'][rnd(0, 3)]); }
+  else if (n < 0.97) { petSet('idle', Math.random() < 0.5 ? 'left' : 'right', 12); }
+  else { petSet('idle', 'rest', 45); }
+}
+// draws the next frame and returns how long it stays up
+function petFrame() {
+  petStep++; petAwake++;
+  if (petMode === 'walk') {
+    var M = PET.motion, col = petStep % 6, lap = Math.floor(petStep / 6), x = petWalk.from + petWalk.dir * (lap * M.stride + M.offsetX[col]) * petPx;
+    if (col === 0) {
+      petX = x;
+      if (petNotice()) { return 160; }
+      if (lap >= petWalk.laps || petHover) { petIdle(); return 130; }
+    }
+    petDraw(col, x, M.lift[col]); return M.frameMs;
+  }
+  if (petStep >= petFor) {
+    var go = petNext; petNext = null;
+    if (go) { go(); } else if (petMode === 'idle' && petRow === 1) { petDecide(); } else if (petMode === 'nap') { petAwake = 0; petFeel('happy'); } else { petIdle(); }
+    return petMode === 'feel' ? 160 : 130;
+  }
+  if (petMode === 'feel') { petDraw(petStep); return 160; }
+  if (petMode === 'play') { petDraw(PET.actionColumns[petStep % PET.actionColumns.length]); return PET.frameMs; }
+  if (petMode === 'nap') { return 130; }
+  if (--petBlink < -1) { petBlink = rnd(18, 40); }
+  petDraw(PETIDLE[petStep % PETIDLE.length] + (petBlink <= 0 ? 3 : 0)); return 130;
+}
+function petLoop() {
+  clearTimeout(petT); petT = null;
+  if (!PET || (RM && petMode !== 'feel')) { return; }
+  petT = setTimeout(petLoop, document.hidden ? 300 : petFrame());
+}
+function petStay() { if (petMode === 'walk') { petX = parseFloat(pet.style.left); } }
+function petTap() {
+  if (petMode === 'feel' && petRow === PETROW.love) { return; }
+  petStay(); petAwake = 0;
+  if (petMode === 'nap') { petFeel('surprised', function () { petFeel('love'); }); } else { petFeel('love'); }
+  petLoop();
+}
+// whole screen pixels only, so the art stays sharp at any laptop size or browser zoom
+function petZoom(inOS, size) {
+  var e = inOS ? G.k * (state === 'open' ? cam : camOpen()).s : 1, d = window.devicePixelRatio || 1;
+  size = size || clamp(num(inOS ? PETS.laptopSize : PETS.blogSize, inOS ? 2 : 3), 1, 8);
+  return { e: e, d: d, px: Math.max(Math.round(0.75 * size * d), Math.round(size * e * d - 0.1), 1) / (e * d) };
+}
+function petFit() {
+  if (!PET || !pet) { return; }
+  petStay();
+  var inOS = desk && desk.contains(pet), at = petX === null ? 0.2 + Math.random() * 0.6 : petX / (petMax || 1), z = petZoom(inOS), d = z.d;
+  petPx = z.px; petMax = Math.max(4, (inOS ? desk.clientWidth : document.documentElement.clientWidth) - 44 * petPx - 4); petX = clamp(at * petMax, 4, petMax);
+  pet.style.width = 44 * petPx + 'px'; pet.style.height = 32 * petPx + 'px'; pet.style.bottom = 0;
+  petImg.style.width = 264 * petPx + 'px'; petImg.style.height = 34 * PET.rows * petPx + 'px';
+  if (petMode === 'walk') { petIdle(); } else { petDraw(0); }
+  if (state === 'busy') { return; }
+  var r = pet.getBoundingClientRect();
+  petX += (Math.round(r.left * d) - r.left * d) / (d * z.e); pet.style.left = petX + 'px';
+  pet.style.bottom = (r.bottom * d - Math.floor(r.bottom * d)) / (d * z.e) + 'px';
+}
+function petMove(home) {
+  if (!PET || !pet) { return; }
+  pet.classList.add('mos-pethide');
+  setTimeout(function () {
+    pet.classList.remove('mos-pethide', 'mos-pethop'); home.appendChild(pet); petFit(); void pet.offsetWidth; pet.classList.add('mos-pethop');
+    if (!RM && petMode !== 'nap') { petFeel('happy'); }
+  }, RM ? 0 : 160);
+}
+function petMake() {
+  pet = h('<button type="button" class="mos-pet"><span><img alt="" draggable="false"><\/span><\/button>'); petImg = $('img', pet);
+  pet.addEventListener('click', petTap);
+  pet.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  pet.addEventListener('pointerenter', function (e) {
+    petHover = e.pointerType === 'mouse';
+    if (petHover && petMode === 'idle' && !RM && !(petSeen.get(pet) > Date.now())) { petSeen.set(pet, Date.now() + 15000); petFeel('curious'); }
+  });
+  pet.addEventListener('pointerleave', function () { petHover = false; });
+  var wait = null;
+  addEventListener('resize', function () { clearTimeout(wait); wait = setTimeout(petFit, 200); });
+  addEventListener('scroll', function () { clearTimeout(wait); wait = setTimeout(function () { if (PET && !RM && state === 'closed' && petMode === 'idle') { petNotice(); } }, 250); }, { passive: true });
+}
+function petAdopt(p) {
+  return loadImg(p.sheet).then(function (ok) {
+    if (!ok) { return; }
+    PET = p; if (!pet) { petMake(); }
+    petImg.src = p.sheet; pet.setAttribute('aria-label', p.label);
+    if (!pet.isConnected) { (state === 'closed' ? document.body : desk).appendChild(pet); }
+    petIdle(); petFit(); petFeel('happy'); petLoop();
+  });
+}
+function petBye() { PET = null; clearTimeout(petT); if (pet) { pet.remove(); } }
+function petSave(id) { try { localStorage.setItem(PETKEY, id); } catch (e) {} }
+
+// DesktopPets website: simple selection screen
+function petPic(p, cls) { return '<span class="mie-petpic ' + (cls || '') + '" data-sheet="' + esc(p.id) + '"><\/span>'; }
+function pagePets(s) {
+  return {
+    title: s.name,
+    html: '<div class="mie-web mie-adopt"><div class="mie-dtop">' + ieLogo(s.id, s.name, 'mie-tlogo') + '<div class="mie-dtag">a happy home for little pixel pets<\/div><\/div><div class="mie-pets"><p class="mie-petload">finding the pets...<\/p><\/div>' + siteFoot(s.name) + '<\/div>',
+    init: function (page) {
+      var box = $('.mie-pets', page), pick = null, over = null, step = 0, z = petZoom(true, 2).px, dead = false, timer = null;
+      var by = function (id) { return petList.filter(function (p) { return p.id === id; })[0]; };
+      var show = function (el, p, row, col) { el.style.backgroundPosition = -44 * col * z + 'px ' + -34 * row * z + 'px'; };
+      var dress = function (root) {
+        $$('.mie-petpic', root).forEach(function (el) {
+          var p = by(el.dataset.sheet);
+          el.style.cssText = 'width:' + 44 * z + 'px;height:' + 34 * z + 'px;background-image:url("' + p.sheet + '");background-size:' + 264 * z + 'px ' + 34 * p.rows * z + 'px'; show(el, p, 1, 0);
+        });
+      };
+      var bar = function () {
+        var b = $('.mie-petbar', box), mine = PET, p = pick || mine;
+        b.innerHTML = !p ? '<p>pick a little friend to take home!<\/p>' : petPic(p) + '<p>' + (p === mine ? '<b>' + esc(p.label) + '<\/b> lives with you now! look on your desktop.' : 'adopt <b>' + esc(p.label) + '<\/b>?') + '<\/p>' +
+          (p === mine ? '<button type="button" class="mie-petbtn" data-do="bye">send home<\/button>' : '<button type="button" class="mie-petbtn mie-petyes" data-do="adopt">adopt me!<\/button>');
+        dress(b);
+        $$('.mie-pet', box).forEach(function (c) { c.setAttribute('aria-pressed', !!pick && c.dataset.pet === pick.id); c.classList.toggle('mie-mine', !!mine && c.dataset.pet === mine.id); });
+      };
+      petData().then(function (all) {
+        if (dead) { return; }
+        var kinds = [], open = all.filter(function (p) { return p.tier === 'regular'; });
+        open.forEach(function (p) { if (kinds.indexOf(p.species) < 0) { kinds.push(p.species); } });
+        box.innerHTML = '<div class="mie-petbar" aria-live="polite"><\/div>' + kinds.map(function (k) {
+          return '<h3 class="mie-sh">' + esc({ bunny: 'bunnies', fox: 'foxes' }[k] || k + 's') + '<\/h3><div class="mie-petgrid">' + open.filter(function (p) { return p.species === k; }).map(function (p) {
+            return '<button type="button" class="mie-pet" data-pet="' + esc(p.id) + '">' + petPic(p) + '<b>' + esc(p.label) + '<\/b><\/button>';
+          }).join('') + '<\/div>';
+        }).join('');
+        dress(box); bar();
+        box.addEventListener('click', function (e) {
+          var c = e.target.closest('.mie-pet'), d = e.target.closest('[data-do]');
+          if (c) { pick = by(c.dataset.pet); bar(); }
+          if (d && d.dataset.do === 'adopt') { var p = pick; petAdopt(p).then(function () { if (PET === p) { petSave(p.id); pick = null; bar(); } }); }
+          if (d && d.dataset.do === 'bye') { petBye(); petSave(''); pick = null; bar(); }
+        });
+        if (RM) { return; }
+        box.addEventListener('pointerover', function (e) {
+          var c = e.target.closest('.mie-pet'); if (c === over) { return; }
+          if (over) { show($('.mie-petpic', over), by(over.dataset.pet), 1, 0); }
+          over = c; step = 0;
+        });
+        timer = setInterval(function () { if (over) { step++; show($('.mie-petpic', over), by(over.dataset.pet), 15, step % 6); } }, 160);
+      }, function () { box.innerHTML = '<p class="mie-petload">the pets are hiding! try again in a little bit.<\/p>'; });
+      return function () { dead = true; clearInterval(timer); };
+    }
+  };
+}
+function petStart() {
+  if (!PETS) { return; }
+  var id = null; try { id = localStorage.getItem(PETKEY); } catch (e) {}
+  if (id === null) { id = clean(PETS.start); }
+  if (!id) { return; }
+  var ready = new Promise(function (res) { if (document.readyState === 'complete') { res(); } else { addEventListener('load', res); } });
+  Promise.all([petData(), ready]).then(function (a) { var p = a[0].filter(function (x) { return x.id === id; })[0]; if (p && !PET) { petAdopt(p); } }, function () {});
+}
+petStart();
 
 // keyboard
 document.addEventListener('keydown', function (e) {
@@ -1297,7 +1509,7 @@ function pageError(a) {
 }
 // to give a site its own page, add  address: function (site, subpage) { return { title: ``, html: `` }; }
 var PAGES = {
-  adoptme: function (s, sub) { return sub ? null : pageAdopt(s); },
+  adoptme: function (s, sub) { return sub ? null : CFG.pets ? pagePets(s) : pageAdopt(s); },
   quizzes: function (s, sub) { return pageQuiz(s, sub); },
   surf: function (s, sub) { return pageDir('surf', s, sub); },
   graphics: function (s, sub) { return pageDir('graphics', s, sub); }
