@@ -176,3 +176,11 @@ window.mariOSSettings = {
   bin: RECYCLE_BIN, folders: FOLDERS, stamps: STAMPS, stampSheets: STAMP_SHEETS, icons: ICONS
 };
 })();
+
+// ---- DESKTOP PETS ----
+// sizes: 2 = small, 3 = medium, 4 = big
+window.mariOSSettings.pets = {
+  blogSize: 3,
+  laptopSize: 2
+};
+
