@@ -560,16 +560,6 @@
 .mos-pet.mos-pethop span { animation: mospet .42s cubic-bezier(.3,.7,.4,1); }
 @keyframes mospet { 0% { transform: translateY(60%); } 45% { transform: translateY(-14%); } 75% { transform: translateY(0); } 88% { transform: translateY(-4%); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .mos-pet, .mos-pet:hover { transition: none; } .mos-pet.mos-pethop span { animation: none; } }
-.mos-iew .mie-pets { max-width: 620px; margin: 0 auto; }
-.mos-iew .mie-petload { padding: 24px 0; text-align: center; }
-.mos-iew .mie-petbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 84px; padding: 6px 10px; background: #fff; border: 1px solid #a8e3e0; }
-.mos-iew .mie-petbar p { margin: 0; font-size: 12px; }
-.mos-iew .mie-petpic { display: block; flex: none; background-repeat: no-repeat; image-rendering: pixelated; }
-.mos-iew .mie-pets .mie-sh { margin: 12px 0 6px; }
-.mos-iew .mie-petgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
-.mos-iew .mie-pet { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px 8px; background: #fff; border: 1px solid #c9ebe8; cursor: pointer; font: 11px Verdana, Tahoma, sans-serif; color: #3b1f2c; }
-.mos-iew .mie-pet:hover { border-color: #2a9a9e; }
-.mos-iew .mie-pet[aria-pressed="true"] { border-color: #e0478e; box-shadow: 0 0 0 1px #e0478e; background: #fff4f9; }
-.mos-iew .mie-pet.mie-mine { background: #e4f8f6; }
-.mos-iew .mie-petbtn { padding: 5px 12px; background: #fff; border: 1px solid #2a9a9e; border-radius: 12px; cursor: pointer; font: bold 11px Verdana, Tahoma, sans-serif; color: #1f7f83; }
-.mos-iew .mie-petbtn.mie-petyes { background: #e0478e; border-color: #c8337a; color: #fff; }
+.mos-iew .mie-pond { position: absolute; inset: 0; background: linear-gradient(135deg, #ffd3e5, #ffeaf2 38%, #e6f8df 66%, #bdebc4); }
+.mos-iew .mie-pond p { position: absolute; left: 0; right: 0; top: 45%; margin: 0; text-align: center; font: italic 13px Georgia, serif; color: #702548; }
+.mos-iew .mie-pond iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; margin: 0; padding: 0; border: 0; }
