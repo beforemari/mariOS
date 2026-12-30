@@ -12,32 +12,23 @@ dialog{border:4px solid white;border-radius:35px;background:linear-gradient(#fff
 dialog::backdrop{background:linear-gradient(135deg,#ffd3e5b0,#ffeaf2a0 38%,#e6f8dfa0 66%,#bdebc4b0)}
 dialog h2{font:38px Slant,Georgia,serif;margin:0 0 12px}dialog p{font:19px Light,Arial}
 dialog button,input{padding:10px 16px;border:1px solid #bc668b;margin:5px;border-radius:22px;background:#fffdf9;font-size:18px}
-input{width:95%;text-align:center;font-size:24px}#editSave{background:linear-gradient(#f7669c,#b51c62);color:white}
-#my,#release{padding:0;overflow:hidden;color:#77254e;background:linear-gradient(#fffdf1,#fff4f5 73%,#fcd2e4);width:min(410px,95vw);max-width:98vw}
-#my[open]{display:flex;flex-direction:column;max-height:calc(88dvh/.62)}
-#mytitle{padding:17px 0 8px;margin:0;color:#a42a5d}
-#family{overflow-y:auto;padding:0 17px;scrollbar-color:#e893b4 transparent;scrollbar-width:thin}
-#family .entry{display:flex;align-items:center;border-bottom:1px solid #e9b8bc80;gap:8px}
-#family .visit{display:flex;flex:1;min-width:0;align-items:center;gap:10px;padding:0 6px;text-align:left;overflow-wrap:anywhere;background:transparent;border:0;color:#952359;font:23px Slant,Georgia,serif;min-height:75px;margin:3px 0}
-#family .remove{flex:none;padding:10px 5px;margin:0;color:#9a4064;font:16px Light,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;border:0;background:none}
-#family .remove:hover{color:#d72b65}
-#family small{font:16px Light,sans-serif;display:block;color:#673153}
-#family canvas{width:clamp(60px,18vw,96px);height:auto;image-rendering:pixelated}
-#my #back,#release button{border:3px solid #fff;box-shadow:0 2px 6px #90244f30;background:linear-gradient(#ffd5df,#ff87b2 40%,#eb317a 53%,#b4195c);color:white;font:18px Sans,Arial,sans-serif;text-shadow:0 1px 2px #741733;border-radius:40px;margin:10px auto;padding:8px 30px}
-#my #back{min-width:120px;margin:12px auto 16px}
+input{width:95%;text-align:center;font-size:24px}
+#editSave,#release button{color:#fff;background:#c22a63;border-color:#c22a63}
+#release{padding:0;overflow:hidden;color:#77254e;background:#fff7ee;max-width:98vw}
 #release{width:min(360px,93vw);max-height:calc(94dvh/.62);overflow-y:auto;padding-bottom:14px}
-body:has(#release[open]) :is(main,#my){filter:blur(3px)}
+body:has(#release[open]) main{filter:blur(3px)}
 #farewell{width:100%;display:block;margin:0 auto 8px}
 #release h2{font-size:30px;line-height:1.1;overflow-wrap:anywhere;color:#973157;margin:14px 16px 8px}
 #release p{font:18px/1.25 Light,sans-serif;color:#6b344b;margin:0 auto 8px;max-width:335px;padding:0 14px}
 #release button{padding:8px 19px;margin:7px 3px 4px;font-size:17px}
 #release #sendBack{background:#fff9ef;color:#8d3153;border:1px solid #d898ac;text-shadow:none;padding:10px 16px}
-#release button:hover,#my #back:hover{filter:brightness(1.05)}
-@media(max-width:370px){#family{padding:0 7px}#family .visit{font-size:20px;gap:3px}#release button,#release #sendBack{font-size:16px;padding:8px 10px}}
+dialog button{transition:transform .15s,box-shadow .15s}dialog button:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 2px 14px #ff7fb3b0}
+@media(prefers-reduced-motion:reduce){dialog button{transition:none}}
+@media(max-width:370px){#release button,#release #sendBack{font-size:16px;padding:8px 10px}}
 .sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 @media(orientation:portrait) and (max-width:680px){main{min-width:100vw}}
 input:focus{border-color:#e0478e}
-@media(min-height:700px){dialog{zoom:.8}#my[open]{max-height:min(78dvh/.8,640px)}#release{max-height:calc(94dvh/.8)}}
+@media(min-height:700px){dialog{zoom:.8}#release{max-height:calc(94dvh/.8)}}
 </style></head><body>
 <main><div id="stage"><canvas width="1200" height="720" id="pool" aria-label="Desktop Pets lotus pond"></canvas><div id="touch"></div></div>
 <div id="reader" aria-live="polite" class="sr"></div>
@@ -47,7 +38,6 @@ input:focus{border-color:#e0478e}
 <input maxlength="18" required id="newname" autocomplete="off">
 <button type="button" id="cancel">Cancel</button><button type="button" id="editSave">Save name</button>
 </dialog>
-<dialog id="my" aria-labelledby="mytitle"><h2 id="mytitle">My pets</h2><div id="family"></div><button id="back">Close</button></dialog>
 <dialog id="release" aria-labelledby="question" aria-describedby="consequence">
  <canvas id="farewell" width="1200" height="452" aria-hidden="true"></canvas>
  <h2 id="question"></h2>
@@ -102,13 +92,19 @@ const speciesLabel=i=>{
 }
 const promiseLines=['By adopting this little one, I promise to care for them', 'every day, make time for play, and always save them', 'a cozy spot on my desktop for naps.']
 
-function draw(c,view,id,owned={},tick=0,motion=null,scale=1){
+function draw(c,view,id,owned={},tick=0,motion=null,scale=1,album={page:0,editing:false}){
  const W=1200,H=720,TAU=2*Math.PI
  c.resetTransform();c.scale(scale,scale);c.clearRect(0,0,W,H);c.lineJoin='round'
  const hits=[]
  let seed=55
  const rng=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%Math.floor(n)}
  const hit=(x,y,w,h,fn)=>hits.push({x,y,w,h,fn})
+ const warmth=fn=>scale===1&&fn===hot?heat:0
+ function lift(fn,x,y,art,by=.05){
+  const a=warmth(fn);if(!a)return art()
+  c.save();c.translate(x,y-3*a);c.scale(1+by*a,1+by*a);c.translate(-x,-y);art();c.restore()
+ }
+ function halo(fn,x,y,a,b){const h=warmth(fn);if(h)at(x,y,0,()=>{c.scale(1,b/a);c.globalAlpha=h;oval(0,0,a,a,glow(0,0,a,'#fffef0f0','#fff6d8a0','#fff0f500'))})}
  function box(x,y,w,h,col,r=0,s,l=1){
  c.beginPath();if(r)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)
  paint(col,s,l)
@@ -241,14 +237,16 @@ function draw(c,view,id,owned={},tick=0,motion=null,scale=1){
  },k)
  }
  function words(str,x,y,action,w,size=25){
-  txt(str,x,y,'Slant',size,ink,'center','#fffef7',5,w)
+  lift(action,x,y-size/3,()=>{shadow(20*warmth(action),'#fff');txt(str,x,y,'Slant',size,warmth(action)?'#c22a63':ink,'center','#fffef7',5,w);shadow()},.08)
   hit(x-w/2,y-36,w,52,action)
  }
  function button(str,x,y,w,action,kind='pink',size=30){
-  const cols={pink:['#ffdee9','#ff86b4','#ec317b','#be2367','#f8649c'],green:['#f9ffcb','#c4ea6e','#94c140','#669532','#a9d44a'],blue:['#ccfffc','#96f4ed','#39c4c9','#147f9d','#2bbbcf']}[kind]
-  shadow(9,'#30538565',0,6);box(x-w/2,y-32,w,64,grad(y-32,64,...cols),33,'#fffdf5',4);shadow()
-  box(x-w/2+14,y-28,w-28,25,grad(y-28,25,'#ffffffbf','#fffcea17'),14)
-  txt(str,x,y+size*.33,'Sans',size,'#fffef8','center',kind==='pink'?'#a52259':kind==='green'?'#446630':'#16566a',2.4,w-36)
+  const [fill,ink]={pink:['#ce306b','#fffaf5'],green:['#d5ed85','#385322'],blue:['#90e8e2','#12505a']}[kind]
+  lift(action,x,y,()=>{
+   const a=warmth(action);if(a){shadow(22*a,'#ff7fb3',0,3*a);box(x-w/2,y-30,w,60,'#fffdf6',30);shadow()}
+   box(x-w/2,y-30,w,60,fill,30,'#fffdf6',3)
+   txt(str,x,y+size*.33,'Sans',size,ink,'center',null,1,w-32)
+  })
   hit(x-w/2,y-34,w,68,action)
  }
  function bank(){
@@ -283,9 +281,11 @@ function draw(c,view,id,owned={},tick=0,motion=null,scale=1){
   for(let j of [-1,1,0]){
    let a=order[(sel+j+26)%26],x=600+j*335,y=j?394:478
    pad(x,y,j?.72:1.17,j*.02)
+   const go=j===1?'next':j===-1?'prev':'more'
+   halo(go,x,y-2,j?118:190,j?34:52)
    oval(x,y-1,j?60:98,j?9:14,'#36704438')
-   pet(a,x,y-3,j?5:9)
-   hit(x-(j?120:162),y-(j?157:275),j?240:324,j?205:309,j===1?'next':j===-1?'prev':'more')
+   pet(a,x,y-3-Math.round((j?9:12)*warmth(go)),j?5:9)
+   hit(x-(j?120:162),y-(j?157:275),j?240:324,j?205:309,go)
   }
   bank()
   words('Previous',266,479,'prev',152);words('Next',938,479,'next',118)
@@ -296,6 +296,7 @@ function draw(c,view,id,owned={},tick=0,motion=null,scale=1){
  if(profile){
   title(595,91,.68)
   pad(351,480,1.38)
+  halo('pat',351,478,225,60)
   oval(351,480,124,17,'#36704438')
   let z=id===25?9:10
   let r=motion?.r||1,f=motion?.f
@@ -327,7 +328,7 @@ function draw(c,view,id,owned={},tick=0,motion=null,scale=1){
   }
   button('Pet',276,596,123,'pat','blue')
   button('Play',429,596,142,'play','green')
-  words('Back to pond',349,684,'home',209,25)
+  words(album.fromFamily?'Back to my pets':'Back to pond',349,684,album.fromFamily?'returnFamily':'home',230,25)
  }
  if(view==='return'){
   pad(600,382,1.03)
@@ -341,12 +342,92 @@ function draw(c,view,id,owned={},tick=0,motion=null,scale=1){
    c.restore()
   }
  }
- if(!cert&&view!=='return'){
+ if(view==='family'){
+  const list=order.filter(k=>owned[k]), pages=Math.max(1,Math.ceil(list.length/6))
+  const page=Math.min(pages-1,album.page), editing=album.editing
+  const here=list.slice(page*6,page*6+6)
+  // A quieter stretch of water for the collection.
+  box(0,0,W,H,grad(0,H,'#ffc3dc','#fff2e6','#fffae8','#d5f5e6','#a6ece5','#87dada'))
+  for(let i=0;i<104;i++){
+   const x=rng(W),y=146+rng(575),r=10+rng(46)
+   oval(x,y,r,1.2,linear(x-r,y,x+r,y,'#ffffff00','#fffdf888','#ffffff00'))
+  }
+  for(const side of [0,1]){
+   c.save();if(side){c.translate(W,0);c.scale(-1,1)}
+   for(const [x,y,r] of [[-2,78,66],[135,19,17],[335,53,33],[87,431,19],[46,264,35],[401,386,11]])bubble(x,y,r)
+   for(const [x,y,z] of [[102,177,.97],[364,98,.7],[378,357,.82],[82,364,.68],[282,662,.91],[403,538,.65],[313,32,.7]])star(x,y,z,'#fffef8')
+   pad(21,691,.95,-.1);pad(171,724,.52,.08)
+   lotus(26,678,.85,.13);lotus(141,714,.43,-.12)
+   c.restore()
+  }
+  txt('My pets',600,90,'Slant',77,'#ae2c63','center','#fffaf1',7)
+  for(let s of [-1,1]){star(600+184*s,57,1.36,'#fff');star(600+204*s,73,.69,'#e57199')}
+  function nav(x,label,fn,arrow=false){
+   const w=arrow?133:118
+   lift(fn,x,59,()=>{
+    shadow(20*warmth(fn),'#ff7fb3',0,2*warmth(fn));box(x-w/2,33,w,52,'#fffaf0',26,'#fff',2);shadow()
+    txt(label,x+(arrow?9:0),67,'Sans',23,'#932950')
+    if(arrow)curve('M'+(x-31)+' 50 l-9 9 9 9','#932950',3)
+   })
+   hit(x-w/2-4,24,w+8,70,fn)
+  }
+  nav(105,'Back','exitFamily',true)
+  if(list.length)nav(1095,editing?'Done':'Edit','editFamily')
+  if(!list.length){
+   pad(600,337,1.06);lotus(600,327,1.02)
+   txt('A little room for a new friend',600,443,'Slant',39,'#942e58')
+   button('Meet the pets',600,536,251,'pond','pink',27)
+  }
+  for(let i=0;i<here.length;i++){
+   const k=here[i],n=here.length
+   const topCount=n===4?2:Math.min(3,n)
+   const second=i>=topCount,cols=second?n-topCount:topCount
+   const x=600+((second?i-topCount:i)-(cols-1)/2)*356
+   const y=n<=3?368:second?519:253
+   const z=n===1?7:n<=3?6:4, size=n<=3?.88:.64
+   oval(x,y+7,size*213,size*64,null,'#ffffff94',2)
+   oval(x,y+8,size*241,size*79,null,'#ffffff72',1.5)
+   pad(x,y,size,0)
+   const go=(editing?'remove:':'visit:')+k
+   halo(go,x,y-2,size*185,size*54)
+   oval(x,y-2,z*10,z*1.6,'#316d463b')
+   pet(k,x,y-3-Math.round(z*1.6*warmth(go)),z)
+   const nameY=y+(n<=3?101:83)
+   txt(owned[k].name,x,nameY,'Slant',n<=3?40:35,'#81284e','center','#fffff1',5,307)
+   if(editing){
+    lift(go,x,nameY+30,()=>{
+     shadow(18*warmth(go),'#ff7fb3',0,2*warmth(go));box(x-71,nameY+10,142,39,'#ffe4eb',20,'#fff',2);shadow()
+     txt('Remove',x+11,nameY+37,'Sans',21,'#962447')
+     box(x-50,nameY+28,13,3,'#962447',1)
+    })
+   }else txt(pets[k].label,x,nameY+30,'Light',23,'#52354c')
+   hit(x-154,y-(n<=3?224:130),308,(n<=3?224:130)+(nameY-y)+53,go)
+  }
+  if(pages>1){
+   for(let i=0;i<pages;i++){
+    const x=600+(i-(pages-1)/2)*39
+    lift('page:'+i,x,676,()=>oval(x,676,i===page?9:6,i===page?9:6,i===page?'#b62560':'#fffdf1'),.4)
+    hit(x-19,648,38,56,'page:'+i)
+   }
+   for(const side of [-1,1]){
+    const x=600+side*(pages*19.5+37)
+    lift(side>0?'nextPage':'prevPage',x,676,()=>at(x,676,0,()=>{c.scale(side,1);curve('M-5 -10 L5 0 -5 10','#762548',3.5)}),.3)
+    hit(x-28,648,56,56,side>0?'nextPage':'prevPage')
+   }
+  }
+ }
+
+ if(home||profile&&!album.fromFamily){
   words('My pets',1100,54,'mine',143,23)
  }
 
  if(cert){
-  if(scale>1)c.clearRect(0,0,W,H);else bank()
+  if(scale>1)c.clearRect(0,0,W,H)
+  else{
+   box(0,0,W,H,grad(0,H,'#f8b7d4','#ffdbe5','#fff1de','#c9f0e9'))
+   for(const [x,y,r] of [[12,71,63],[99,137,16],[38,370,27],[1170,193,53],[1100,117,13],[1122,367,27],[1181,434,11],[55,592,46],[161,649,12],[1090,631,38],[1152,567,15]])bubble(x,y,r)
+   for(const [x,y,r] of [[55,644,132],[1090,673,115]])for(let i=0;i<2;i++)oval(x,y,r-i*42,18-i*7,null,'#ffffffaa',1.65)
+  }
   const wine='#90305c',paper='#fff9ed',gold='#b68348'
   shadow(18,'#7023494a',0,9)
   box(142,30,916,548,grad(30,548,'#ffe5ef','#ffb9d1','#fff0ee','#ffaac7','#ffe2ee'),8,'#fffefa',5)
@@ -387,8 +468,6 @@ function draw(c,view,id,owned={},tick=0,motion=null,scale=1){
     goldwork()
     c.restore()
    }
-   lotus(166,80,.39,-.26)
-   lotus(right?149:159,585,.37,.16)
    c.restore()
   }
   txt('D E S K T O P   P E T S',600,85,'Sans',19,wine)
@@ -412,7 +491,7 @@ function draw(c,view,id,owned={},tick=0,motion=null,scale=1){
    oval(x+3,y+4,.95,.8,'#fffce8')
   }
 
-  txt('No.  DP–'+String(id+1).padStart(3,'0'),410,516,'Mono',16,'#865631')
+  txt('No.  DP–'+String(id+1).padStart(3,'0'),px,508,'Mono',15,'#865631')
   // Draw joined copperplate-style signatures with a fine upstroke and a broad downstroke.
   function signature(value,cx,baseline){
    const letters={
@@ -474,8 +553,8 @@ function draw(c,view,id,owned={},tick=0,motion=null,scale=1){
    if(pieces.some(p=>!letters[p[0]]||p.length>2||(p[1]&&!'̧́̀̂̃̈̊'.includes(p[1])))){txt(value,cx,baseline-3,'Script',44,wine,'center',null,1,250);return}
    const total=pieces.reduce((a,b)=>a+letters[b[0]][0],0),z=Math.min(1,202/(total+23))
    c.save()
-   c.translate(cx-(total/2+5)*z*1.22,baseline-7)
-   c.transform(1.22*z,-.032*z,-.54*Math.max(.74,z)*.94,Math.max(.74,z)*.94,0,0)
+   c.translate(cx-(total/2+3)*z*1.22,baseline-6)
+   c.transform(1.22*z,0,0,Math.max(.74,z)*.94,0,0)
    c.lineCap=c.lineJoin='round'
    const color='#a72b5f'
    c.strokeStyle=color
@@ -517,12 +596,14 @@ function draw(c,view,id,owned={},tick=0,motion=null,scale=1){
   for(const [index,[label,value]] of fields.entries()){
    const y=232+index*38
    txt(label,left,y,'Slant',22,wine,'left')
-   txt(value,right,y,index?'Text':'Slant',index?21:40,index?ink:'#b6326c','right',null,1,[304,288,241,211][index])
+   txt(value,right,y,'Text',21,index?ink:'#b6326c','right',null,1,[304,288,241,211][index])
   }
   box(left,365,right-left,1.15,gold)
-  promiseLines.forEach((line,j)=>txt(line,cx,389+j*21,'Formal',16.5,ink,'center',null,1,409))
-  if(record.sign)signature(record.sign,cx,500)
-  else if(scale===1)txt('Tap to sign',cx,490,'Formal',26,'#ae597b')
+  promiseLines.forEach((line,j)=>txt(line,left,389+j*21,'Formal',16.5,ink,'left',null,1,right-left))
+  lift('sign',cx,488,()=>{
+   if(record.sign)signature(record.sign,cx,500)
+   else if(scale===1)txt('Tap to sign',cx,490,'Formal',26,warmth('sign')?'#d12f74':'#ae597b')
+  },.06)
   box(cx-126,495,252,1.15,gold)
   txt('A D O P T E D   B Y',cx,521,'Sans',14,wine)
   if(scale===1)hit(cx-147,437,294,90,'sign')
@@ -554,21 +635,40 @@ pets.forEach((p,i)=>{if(book[p.id])owned[i]=book[p.id]})
 pets.forEach((p,i)=>{if(p.id===host.out()&&!owned[i]){owned[i]={name:roster[i][0],date:today()};storePet(i)}})
 function today(){return new Date().toLocaleDateString('en-CA',{dateStyle:'long'})}
 function storePet(i){host.keep(pets[i].id,owned[i])}
+let hot='',heat=0,want=0,warming=0
+function point(fn){
+ want=fn?1:0
+ if(fn&&fn!==hot){hot=fn;heat=0}
+ if(paused){heat=want;render(false)}else if(!warming)warming=requestAnimationFrame(warm)
+}
+function warm(){
+ heat=want?Math.min(1,heat+.2):Math.max(0,heat-.2)
+ render(false);warming=heat===want?0:requestAnimationFrame(warm)
+}
 function render(rebuild=true){
- const frames=draw(ctx,view,id,owned,paused?0:tick,effect)
+ if(rebuild){hot='';heat=want=0}
+ const frames=draw(ctx,view,id,owned,paused?0:tick,effect,1,album)
  if(!rebuild)return
  const name=owned[id]?.name||roster[id][0]
  let names={home:'Back to pond',mine:'My pets',prev:'Previous pet',next:'Next pet',more:'Learn more about '+name,pat:'Pet '+name,play:'Play with '+name,adopt:'Adopt '+name,cert:'View birth certificate',sign:owned[id]?.sign?'Edit signature, '+owned[id].sign:'Sign the certificate',rename:'Change name',download:'Save certificate as PNG',done:'Done'}
+ Object.assign(names,{exitFamily:'Back',editFamily:album.editing?'Done editing':'Edit my pets',prevPage:'Previous page',nextPage:'Next page',pond:'Meet the pets',returnFamily:'Back to my pets'})
  buttons.replaceChildren()
  const seen=new Set()
  for(let {x,y,w,h,fn} of frames){
    let b=document.createElement('button')
    Object.assign(b.style,{left:x/12+'%',top:y/7.2+'%',width:w/12+'%',height:h/7.2+'%'})
-   b.setAttribute('aria-label',names[fn])
+   const [command,num]=fn.split(':'),k=Number(num)
+   const label=command==='page'?'Page '+(k+1):command==='visit'||command==='remove'?(command==='visit'?'Visit ':'Remove ')+owned[k].name+' ('+pets[k].label+')':names[fn]
+   b.setAttribute('aria-label',label)
+   if(command==='page'&&k===album.page)b.setAttribute('aria-current','page')
    if(seen.has(fn)){b.tabIndex=-1;b.setAttribute('aria-hidden','true')}
-   seen.add(fn);b.onclick=()=>act(fn);buttons.append(b)
+   seen.add(fn);b.onclick=()=>act(fn)
+   b.onpointerenter=e=>{if(e.pointerType==='mouse')point(fn)};b.onpointerleave=()=>point('')
+   b.onfocus=()=>{if(document.body.classList.contains('tabbing'))point(fn)};b.onblur=()=>point('')
+   buttons.append(b)
  }
  el('reader').textContent=name+', '+pets[id].label+'. '+(view==='profile'?roster[id].slice(2).join('. ')+'. Birthday '+roster[id][1]:view==='cert'?'Birth certificate. Birthday '+roster[id][1]+'. Adopted '+owned[id].date+(owned[id].sign?' by '+owned[id].sign:'')+'. '+promiseLines.join(' '):'')
+ if(view==='family')el('reader').textContent='My pets. Page '+(album.page+1)+' of '+familyPages()+'. '+(album.editing?'Choose a pet to remove.':'Choose a pet to visit.')
 }
 function openPage(v){effect=null;view=v;render()}
 function react(r){
@@ -578,12 +678,15 @@ function react(r){
  render(false)
 }
 function act(fn){
+ if(fn==='mine'||fn==='returnFamily'||view==='family')return familyAction(fn)
+ if(fn==='done'&&album.fromFamily)return openPage('profile')
+ if(fn==='done'||fn==='home')album.fromFamily=false
  if(fn==='pat'||fn==='play')return react(fn==='pat'?15:4)
  if(fn==='more')return openPage('profile')
  if(fn==='next'||fn==='prev'){id=order[(order.indexOf(id)+(fn==='next'?1:25))%26];return openPage('home')}
  if(fn==='done'||fn==='home')return openPage('home')
  if(fn==='adopt'){
-   if(!owned[id]&&order.filter(k=>owned[k]).length>=most)return showFamily('You can have up to '+most+' pets. To adopt '+roster[id][0]+', send one back to the pond first.')
+   if(!owned[id]&&order.filter(k=>owned[k]).length>=most)return ask(id,true)
    if(!owned[id])owned[id]={name:roster[id][0],date:today()}
    storePet(id);host.adopt(pets[id].id);openPage('cert')
  }else if(fn==='cert')openPage('cert')
@@ -599,52 +702,61 @@ function act(fn){
    const paper=document.createElement('canvas');paper.width=2024;paper.height=1240
    paper.getContext('2d').drawImage(page,-188,-16)
    const a=document.createElement('a');a.download='Desktop-Pets-'+owned[id].name.replace(/[^\p{L}\p{N}-]/gu,'_')+'.png';a.href=paper.toDataURL('image/png');document.body.append(a);a.click();a.remove()
- }else if(fn==='mine')showFamily()
+ }
 }
-let pendingReturn=null
-function showFamily(note){
- const family=el('family'),list=order.filter(k=>owned[k])
- family.replaceChildren()
- if(note||!list.length){
-   const p=document.createElement('p')
-   p.textContent=note||'Your first friend is waiting at the pond. Choose a pet and open Learn more to meet them.'
-   family.append(p)
- }
- for(const k of list){
-  const entry=document.createElement('div'),visit=document.createElement('button'),img=document.createElement('canvas'),text=document.createElement('span'),type=document.createElement('small'),remove=document.createElement('button')
-  entry.className='entry';visit.className='visit';remove.className='remove'
-  img.width=44;img.height=34;img.getContext('2d').drawImage(art[k],0,34,44,34,0,0,44,34)
-  text.textContent=owned[k].name;type.textContent=pets[k].label;text.append(type);visit.append(img,text)
-  visit.onclick=()=>{el('my').close();id=k;openPage('profile')}
-  remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+owned[k].name+' ('+pets[k].label+')')
-  remove.onclick=()=>{
+let pendingReturn=null,full=false
+function ask(k,isFull=false){
+ pendingReturn=k;full=isFull
+ const name=(owned[k]||roster[k]).name||roster[k][0]
+ el('question').textContent=full?'Your home is full!':'Send '+name+' back to the pond?'
+ el('consequence').textContent=full?'You can have up to '+most+' pets. To adopt '+name+', send one back to the pond first.':'You can adopt this pet again, but their saved name and certificate will be removed.'
+ el('keep').textContent=full?'Not now':'Keep my pet'
+ el('sendBack').textContent=full?'See my pets':'Yes, remove'
+ draw(el('farewell').getContext('2d'),'return',k,owned)
+ el('release').showModal()
+ el('keep').focus()
+}
+const album={page:0,editing:false,fromFamily:false,origin:'home',originID:4}
+function familyPages(){return Math.max(1,Math.ceil(order.filter(i=>owned[i]).length/6))}
+function familyAction(fn){
+ const [action,index]=fn.split(':'),k=Number(index)
+ if(action==='mine'){
+  album.origin=view
+  album.originID=id
+  album.editing=false
+  album.page=Math.floor(Math.max(0,order.filter(i=>owned[i]).indexOf(id))/6)
+ }else if(action==='editFamily')album.editing=!album.editing
+ else if(action==='exitFamily'){
+  album.fromFamily=false
+  album.editing=false
+  id=album.originID
+  return openPage(album.origin)
+ }else if(action==='page')album.page=k
+ else if(action==='prevPage'||action==='nextPage')album.page=(album.page+(action==='prevPage'?-1:1)+familyPages())%familyPages()
+ else if(action==='pond'){album.fromFamily=false;return openPage('home')}
+ else if(action==='visit'&&owned[k]){album.fromFamily=true;id=k;return openPage('profile')}
+ else if(action==='remove'&&album.editing&&owned[k]){
    pendingReturn=k
-   el('question').textContent='Send '+owned[k].name+' back to the pond?'
-   const mini=el('farewell')
-   draw(mini.getContext('2d'),'return',k,owned)
-   el('release').showModal()
-   el('keep').focus()
-  }
-  entry.append(visit,remove);family.append(entry)
+   return ask(k)
  }
- if(!el('my').open)el('my').showModal()
+ album.fromFamily=false
+ openPage('family')
 }
 el('keep').onclick=()=>el('release').close()
 el('release').onclose=()=>{pendingReturn=null}
 el('sendBack').onclick=()=>{
  const k=pendingReturn
+ if(full){el('release').close();act('mine');return act('editFamily')}
  if(k==null||!owned[k])return
- const index=order.filter(i=>owned[i]).indexOf(k)
- delete owned[k];host.leave(pets[k].id)
- if(k===id)effect=null
+ pendingReturn=null
+ delete owned[k]
+ host.leave(pets[k].id)
  el('release').close()
+ album.page=Math.min(familyPages()-1,album.page)
+ if(!order.some(i=>owned[i]))album.editing=false
  render()
- showFamily()
- const rows=el('family').children
- const next=rows[Math.min(index,rows.length-1)]?.querySelector('.visit')
- ;(next||el('back')).focus()
+ buttons.children[album.editing?1:0]?.focus()
 }
-el('back').onclick=()=>el('my').close()
 el('cancel').onclick=()=>el('edit').close()
 el('newname').oninput=e=>e.target.setCustomValidity('')
 el('newname').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();el('editSave').click()}}
@@ -656,8 +768,14 @@ el('editSave').onclick=()=>{
 addEventListener('keydown',e=>{if(e.key==='Tab')document.body.classList.add('tabbing')})
 addEventListener('pointerdown',()=>document.body.classList.remove('tabbing'))
 document.addEventListener('keydown',e=>{
- if(el('my').open||el('release').open||el('edit').open||e.metaKey||e.altKey||e.ctrlKey)return
- if(e.key==='Escape'&&view!=='home')openPage(view==='cert'?'profile':'home')
+ if(el('release').open||el('edit').open||e.metaKey||e.altKey||e.ctrlKey)return
+ if(view==='family'){
+  if(e.key==='Escape')act(album.editing?'editFamily':'exitFamily')
+  if(e.key==='ArrowLeft')act('prevPage')
+  if(e.key==='ArrowRight')act('nextPage')
+  return
+ }
+ if(e.key==='Escape'&&view!=='home')return openPage(view==='cert'?'profile':album.fromFamily?'family':'home')
  if(view==='home'){
  if(e.key==='ArrowLeft')act('prev')
  if(e.key==='ArrowRight')act('next')
@@ -668,7 +786,7 @@ Promise.all([...Object.entries(fonts).map(async([k,v])=>document.fonts.add(await
  render()
  let last=0
  setInterval(()=>{
-   if(document.hidden||view==='cert'||el('my').open)return
+   if(document.hidden||view==='cert'||el('release').open)return
    const now=performance.now()
    if(effect){
     const step=Math.floor((now-effect.start)/effect.ms)
@@ -678,7 +796,7 @@ Promise.all([...Object.entries(fonts).map(async([k,v])=>document.fonts.add(await
     render(false)
    }else if(!paused&&now-last>150){
     last=now;tick++
-    const a=view==='home'?[id,order[(order.indexOf(id)+25)%26],order[(order.indexOf(id)+1)%26]]:[id]
+    const a=view==='family'?order.filter(i=>owned[i]).slice(album.page*6,album.page*6+6):view==='home'?[id,order[(order.indexOf(id)+25)%26],order[(order.indexOf(id)+1)%26]]:[id]
     if(a.some(i=>[19,20].includes((tick+i*2)%31)))render(false)
    }
  },40)
